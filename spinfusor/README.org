@@ -19,7 +19,7 @@ The operating system configuration of this computer is available at [[./spinfuso
 #+end_src
 And then install it using:
 #+begin_src bash
-  sudo GUILE_LOAD_PATH=$GUILE_LOAD_PATH:${PWD} guix system reconfigure my-config.scm
+  sudo guix system reconfigure -L . my-config.scm
 #+end_src
 
 * Emacs

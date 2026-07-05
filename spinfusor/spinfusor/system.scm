@@ -14,6 +14,7 @@
   #:use-module (gnu services networking)
   #:use-module (gnu services pm)
   #:use-module (gnu services containers)
+  #:use-module (gnu services nix)
   #:use-module (guix channels)
   #:use-module (nongnu packages linux)
   #:use-module (nongnu system linux-initrd))
@@ -65,7 +66,8 @@
 
     (packages (append (list
                        i3-wm i3status i3lock dmenu emacs
-                       xterm ntfs-3g brightnessctl)
+                       xterm ntfs-3g brightnessctl
+                       nix)
                       %base-packages))
 
     (services
@@ -79,11 +81,14 @@
                   (list (subid-range (name "lvds"))))))
       (service tlp-service-type
 	       (tlp-configuration
-	         (disks-devices '())))
+	        (disks-devices '())
+                (start-charge-thresh-bat0 95)
+                (stop-charge-thresh-bat0 100)))
       (service bluetooth-service-type)
       (set-xorg-configuration
        (xorg-configuration
          (keyboard-layout keyboard-layout)))
+      (service nix-service-type)
       (modify-services %desktop-services
         (guix-service-type
          config => (guix-configuration
