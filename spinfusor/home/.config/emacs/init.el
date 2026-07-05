@@ -69,8 +69,6 @@
 (set-face-attribute 'default nil :height 220)
 (set-face-attribute 'italic nil :underline nil)
 
-(setq org-startup-with-inline-images t)
-
 (setq org-capture-templates
       '(("a" "Avulsas" entry
 	 (file "/home/lvds/Documents/avulsas.org")
@@ -146,25 +144,6 @@ MSearch on English Wikipedia: ")
 (keymap-set meta-space-map "s m" #'search-minewiki)
 (keymap-set meta-space-map "s a" #'search-archwiki)
 (keymap-set meta-space-map "s w" #'search-wikipedia)
-
-;; (setq tab-width 2)
-(setq css-indent-offset 2)
-(defun disable-indent-tabs-mode ()
-  (indent-tabs-mode -1))
-(add-hook 'prog-mode-hook #'disable-indent-tabs-mode)
-(add-hook 'conf-mode-hook #'disable-indent-tabs-mode)
-;; (setq indent-tabs-mode nil)
-
-(setq ring-bell-function 'ignore)
-
-(setq read-file-name-completion-ignore-case t)
-
-(setq find-name-arg "-iname")
-
-(setq make-backup-files nil)
-
-(setq bookmark-save-flag 1)
-
 (setq outline-minor-mode-cycle t)
 
 (defun conf-outline-level-comments ()
