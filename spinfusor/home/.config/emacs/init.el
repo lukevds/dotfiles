@@ -175,6 +175,16 @@ MSearch on English Wikipedia: ")
 
 (keymap-set meta-space-map "f f" #'find-file-at-point)
 
+(keymap-set meta-space-map "m" #'man)
+
+(setq-default truncate-lines nil)
+
+(setq org-startup-truncated nil)
+
+(defun eat-mode-setup (&rest _)
+  (eat-line-mode))
+(advice-add 'eat-exec :after #'eat-mode-setup)
+
 (load-file (concat user-emacs-directory "secrets.el"))
 
 (setq custom-file (concat user-emacs-directory "custom.el"))
