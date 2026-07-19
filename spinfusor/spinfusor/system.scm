@@ -67,7 +67,7 @@
     (packages (append (list
                        i3-wm i3status i3lock dmenu emacs
                        xterm ntfs-3g brightnessctl
-                       nix)
+                       nix tlp)
                       %base-packages))
 
     (services
