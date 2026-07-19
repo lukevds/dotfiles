@@ -11,15 +11,6 @@ title_align center
 
 font pango:monospace 8
 
-# floating classes
-# for_window [class="Pavucontrol"] floating enable
-# for_window [class="Nitrogen"]    floating enable, \
-#                                    resize set width 1024 px height 768 px, \
-#                                    move position center
-# for_window [class="GParted"]     floating enable
-# for_window [class="Klavaro"]     floating enable
-# for_window [class="Gucharmap"]   floating enable
-
 # removing borders
 default_border pixel 2
 default_floating_border pixel 2
@@ -189,21 +180,21 @@ bindsym $mod+f fullscreen toggle
 # open empty window
 bindsym $mod+backslash exec "i3-msg open"
 
-# change keyboard layouts
-# bindsym $mod+d         exec "setxkbmap -layout us,br -variant dvorak,dvorak -option grp:lctrl_toggle,caps:ctrl_modifier,keypad:pointerkeys,shift:both_capslock,compose:paus"
-# bindsym $mod+Control+d exec "setxkbmap -layout br"
-
 # screenshot bindings
-# works: scrot "$HOME/Pictures/Screenshots/%Y-%m-%d_%H-%M_scrot.png" -e 'xclip -selection clipboard -t image/png -i $f'
-# bindsym --release Print            exec --no-startup-id 'scrot -e \'$HOME/Pictures/Screenshots/%Y-%m-%d_%H-%M_scrot.png\' \'xclip -selection clipboard -t image/png -i $f\''
-bindsym --release Print    exec --no-startup-id scrot ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_scrot.png'
-bindsym --release $mod+Print       exec --no-startup-id scrot -u ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_window-scrot.png'
-bindsym --release $mod+Shift+Print exec --no-startup-id scrot -s -f ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_selection-scrot.png'
-# TODO also add bindings for the key 's'
+# all screenshot bindings also copy to clipboard
+bindsym --release Print exec --no-startup-id scrot -F $HOME/Pictures/Screenshots/%Y-%m-%d_%H-%M_scrot.png -e 'xclip -selection clipboard -t image/png -i $f'
+bindsym --release $mod+Print exec --no-startup-id scrot -u -F ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_window-scrot.png' -e 'xclip -selection clipboard -t image/png -i $f'
+bindsym --release $mod+Shift+Print exec --no-startup-id scrot -s -f -F ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_selection-scrot.png' -e 'xclip -selection clipboard -t image/png -i $f'
+
+# open screenshot in gimp. note that the image copied to clipboard does not contain any modifications made in gimp.
+bindsym --release Control+Print exec --no-startup-id scrot -F $HOME/Pictures/Screenshots/%Y-%m-%d_%H-%M_scrot.png -e 'gimp $f && xclip -selection clipboard -t image/png -i $f'
+bindsym --release $mod+Control+Print exec --no-startup-id scrot -u -F ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_window-scrot.png' -e 'gimp $f && xclip -selection clipboard -t image/png -i $f'
+bindsym --release $mod+Control+Shift+Print exec --no-startup-id scrot -s -f -F ~/Pictures/Screenshots/'%Y-%m-%d_%H-%M_selection-scrot.png' -e 'gimp $f && xclip -selection clipboard -t image/png -i $f'
+
 
 # screen brightness
-bindsym XF86MonBrightnessUp   exec "light -A 10"
-bindsym XF86MonBrightnessDown exec "light -U 10"
+bindsym XF86MonBrightnessUp   exec "brightnessctl set +10%"
+bindsym XF86MonBrightnessDown exec "brightnessctl set 10%-"
 
 # sound volume
 set $refresh_i3status killall -SIGUSR1 i3status
