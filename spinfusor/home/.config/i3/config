@@ -28,9 +28,11 @@ client.background       #ffffff
 # finds out, if available)
 bar {
 	mode dock
+        modifier none
 	tray_output primary
 	position top
 	status_command i3status
+        font pango:monospace 16
 
 	colors {
 		background #000000
@@ -80,6 +82,8 @@ workspace $ws10 output $right_display
 set $mod Mod4
 
 # ** window management
+bindsym $mod+m bar mode toggle
+
 # reload the configuration file
 bindsym $mod+Shift+c reload
 
@@ -193,8 +197,8 @@ bindsym --release $mod+Control+Shift+Print exec --no-startup-id scrot -s -f -F ~
 
 
 # screen brightness
-bindsym XF86MonBrightnessUp   exec "brightnessctl set +10%"
-bindsym XF86MonBrightnessDown exec "brightnessctl set 10%-"
+bindsym XF86MonBrightnessUp   exec --no-startup-id "brightnessctl set +10%"
+bindsym XF86MonBrightnessDown exec --no-startup-id "brightnessctl set 10%-"
 
 # sound volume
 set $refresh_i3status killall -SIGUSR1 i3status
