@@ -3,7 +3,7 @@
   #:use-module (gnu)
   #:use-module (gnu system nss)
   #:use-module (gnu system accounts)
-  #:use-module (gnu packages wm)
+  #:use-module (gnu packages window-management)
   #:use-module (gnu packages suckless)
   #:use-module (gnu packages emacs)
   #:use-module (gnu packages package-management)
@@ -88,7 +88,9 @@
       (set-xorg-configuration
        (xorg-configuration
          (keyboard-layout keyboard-layout)))
-      (service nix-service-type)
+      (service nix-service-type
+               (nix-configuration
+                 (extra-config (list "experimental-features = nix-command flakes\n"))))
       (modify-services %desktop-services
         (guix-service-type
          config => (guix-configuration
