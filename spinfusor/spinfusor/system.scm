@@ -44,8 +44,7 @@
     (keyboard-layout
      (keyboard-layout
       "us" "dvorak"
-      #:options '("grp:lctrl_toggle"
-		  "caps:ctrl_modifier"
+      #:options '("caps:ctrl_modifier"
 		  "keypad:pointerkeys"
 		  "shift:both_capslock")))
 
