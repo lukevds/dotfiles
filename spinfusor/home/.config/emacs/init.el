@@ -11,6 +11,7 @@
 (setq org-startup-with-inline-images t)
 
 (keymap-global-set "C-x C-b" #'ibuffer)
+(keymap-global-set "C-c C-l" #'org-store-link)
 
 (require 'org-capture)
 
