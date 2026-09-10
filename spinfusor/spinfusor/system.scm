@@ -9,8 +9,10 @@
   #:use-module (gnu packages package-management)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages xorg)
+  #:use-module (gnu services)
   #:use-module (gnu services desktop)
   #:use-module (gnu services xorg)
+  #:use-module (gnu services lightdm)
   #:use-module (gnu services networking)
   #:use-module (gnu services pm)
   #:use-module (gnu services containers)
@@ -32,7 +34,7 @@
 
 (define-public os
   (operating-system
-    (kernel linux)
+    (kernel linux-7.2)
     (initrd microcode-initrd)
     (firmware (list linux-firmware))
 
@@ -86,11 +88,18 @@
       (service bluetooth-service-type)
       (set-xorg-configuration
        (xorg-configuration
-         (keyboard-layout keyboard-layout)))
+         (keyboard-layout keyboard-layout))
+       lightdm-service-type)
       (service nix-service-type
                (nix-configuration
                  (extra-config (list "experimental-features = nix-command flakes\n"))))
-      (modify-services %desktop-services
+      (service lightdm-service-type)
+      (modify-services
+          (filter
+           (lambda (s)
+             (not (eq? (service-type-name (service-kind s)) 'gdm-file-system)))
+           %desktop-services)
+        (delete gdm-service-type)
         (guix-service-type
          config => (guix-configuration
 		     (inherit config)
