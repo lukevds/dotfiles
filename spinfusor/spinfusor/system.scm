@@ -86,14 +86,14 @@
                 (start-charge-thresh-bat0 95)
                 (stop-charge-thresh-bat0 100)))
       (service bluetooth-service-type)
-      (set-xorg-configuration
-       (xorg-configuration
-         (keyboard-layout keyboard-layout))
-       lightdm-service-type)
       (service nix-service-type
                (nix-configuration
                  (extra-config (list "experimental-features = nix-command flakes\n"))))
-      (service lightdm-service-type)
+      (service lightdm-service-type
+               (lightdm-configuration
+                 (xorg-configuration
+                   (xorg-configuration
+                     (keyboard-layout keyboard-layout)))))
       (modify-services
           (filter
            (lambda (s)
