@@ -34,7 +34,7 @@
 
 (define-public os
   (operating-system
-    (kernel linux-7.2)
+    (kernel linux)
     (initrd microcode-initrd)
     (firmware (list linux-firmware))
 
