@@ -186,6 +186,8 @@ MSearch on English Wikipedia: ")
   (eat-line-mode))
 (advice-add 'eat-exec :after #'eat-mode-setup)
 
+(ido-mode 1)
+
 (load-file (concat user-emacs-directory "secrets.el"))
 
 (setq custom-file (concat user-emacs-directory "custom.el"))
