@@ -22,6 +22,10 @@
 
 (keymap-set meta-space-map "o c" #'org-capture)
 
+(keymap-set meta-space-map "f f" #'find-file-at-point)
+
+(keymap-set meta-space-map "m" #'man)
+
 (require 'org-tempo)
 
 (require 'eat)
@@ -173,10 +177,6 @@ MSearch on English Wikipedia: ")
         "https://planet.guix.gnu.org/atom.xml"
         "https://karthinks.com/index.xml"
         "https://susam.net/feed.xml"))
-
-(keymap-set meta-space-map "f f" #'find-file-at-point)
-
-(keymap-set meta-space-map "m" #'man)
 
 (setq-default truncate-lines nil)
 
