@@ -26,6 +26,8 @@
 
 (keymap-set meta-space-map "m" #'man)
 
+(keymap-set meta-space-map "c" #'calc)
+
 (require 'org-tempo)
 
 (require 'eat)
