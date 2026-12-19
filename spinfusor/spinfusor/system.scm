@@ -100,6 +100,10 @@
              (not (eq? (service-type-name (service-kind s)) 'gdm-file-system)))
            %desktop-services)
         (delete gdm-service-type)
+        (elogind-service-type
+         config => (elogind-configuration
+                     (inherit config)
+                     (handle-power-key 'suspend)))
         (guix-service-type
          config => (guix-configuration
 		     (inherit config)
