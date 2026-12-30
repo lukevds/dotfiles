@@ -262,6 +262,14 @@ bindsym $mod+Shift+F1 exec --no-startup-id firefox --private-window
 bindsym $mod+F2 exec --no-startup-id emacsclient -a 'emacs' -c
 bindsym $mod+F3 exec --no-startup-id pavucontrol
 bindsym $mod+F4 exec --no-startup-id keepassxc
+
+# multimedia key shortcuts
+# the keyboard is a C3Tech K-WT200BK. firefox and keepassxc shortcuts are equivalent to F1 and F2, however pavucontrol is equivalent to F2 because the multimedia key on F3 executes the alt+tab action. this is not a problem because I already have the $mod+space shortcut for emacsclient. 
+bindsym $mod+XF86Back exec --no-startup-id firefox
+bindsym $mod+Shift+XF86Back exec --no-startup-id firefox --private-window
+bindsym $mod+XF86HomePage exec --no-startup-id pavucontrol
+bindsym $mod+Menu exec --no-startup-id keepassxc
+
 # start a terminal
 bindsym $mod+Return       exec --no-startup-id emacsclient -c -e '(eat)' -a emacs
 bindsym $mod+Shift+Return exec --no-startup-id xterm
