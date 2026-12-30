@@ -180,6 +180,8 @@ MSearch on English Wikipedia: ")
         "https://karthinks.com/index.xml"
         "https://susam.net/feed.xml"))
 
+(require 'nael)
+
 (setq-default truncate-lines nil)
 
 (setq org-startup-truncated nil)
